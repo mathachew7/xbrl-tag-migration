@@ -1,0 +1,18 @@
+# environments and secrets
+.venv/
+.env
+.sec_contact
+__pycache__/
+*.pyc
+.DS_Store
+
+# raw and derived data (public, re-downloadable, large)
+data/raw/
+data/derived/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
