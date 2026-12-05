@@ -24,7 +24,7 @@ Code, derived tables and the paper will be added here as the work is finalized.
 ## Data sources
 
 - SEC Financial Statement Data Sets: https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets
-- FASB US-GAAP Financial Reporting Taxonomy releases: https://www.fasb.org/projects/FASB-taxonomies
+- FASB US-GAAP Financial Reporting Taxonomy releases: https://xbrl.fasb.org/us-gaap/
 
 SEC requests must follow the SEC fair-access policy and declare a contact in the User-Agent.
 
