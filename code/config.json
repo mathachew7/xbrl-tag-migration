@@ -1,0 +1,61 @@
+{
+  "_note": "Pre-registered definitions and thresholds. Frozen 2026-12-05 before any event count or headline metric was computed. Source of thresholds: topics/12-xbrl-taxonomy-tag-drift/REVIEW.md C2-C8 and GATE.md. Do not edit after results exist; any bug fix to event definitions must be logged in results/STATUS.md.",
+  "frozen_utc": "2026-12-05",
+  "seed": 20261205,
+  "bootstrap_resamples": 1000,
+  "bootstrap_unit": "cik",
+  "data": {
+    "forms": ["10-K"],
+    "exclude_forms_note": "10-K/A excluded",
+    "segments": "NULL only",
+    "coreg": "NULL only",
+    "standard_tag_version_prefix": "us-gaap/",
+    "monetary_rule": "FSDS TAG datatype = monetary for (tag, version)",
+    "min_abs_value": 1000,
+    "pair_gap_days_min": 300,
+    "pair_gap_days_max": 430,
+    "duplicate_period_rule": "keep earliest filed 10-K per (cik, period)"
+  },
+  "event_definition_C2": {
+    "unit": "one event per (cik, earlier filing A, later filing B, deprecated-or-source tag D, successor tag R)",
+    "key": "(ddate, qtrs, uom) shared by both filings, value v exactly equal",
+    "require_unique_in_A": "D is the only standard tag carrying v at the key in A",
+    "require_unique_in_B": "R is the only standard tag carrying v at the key in B",
+    "require_R_not_carry_v_in_A": true,
+    "require_D_not_carry_v_in_B": "D carries v at no shared key in B (per pair and D)",
+    "deprecated_as_of_B": "dep_year(D) <= us-gaap version year of B"
+  },
+  "gate_C8": {
+    "min_clean_events": 1000,
+    "clean_event_population": "C2 events where D is a FASB-deprecated monetary element deprecated as of B's taxonomy version",
+    "min_elements_with_5_filers": 100,
+    "filers_per_element": 5,
+    "human_precision_min": 0.95,
+    "human_precision_status": "PENDING (C3 hand-check not done by software)"
+  },
+  "success_C8": {
+    "element_weighted_agreement_below": 0.90,
+    "agreement_ci_upper_below": 0.95,
+    "element_weighted_population": "deprecated monetary D with a FASB hint and at least 5 migrating filers (primary); all D with at least 1 event (secondary)",
+    "mined_share_min": 0.20,
+    "mined_count_min": 30,
+    "used_element_definition": "deprecated monetary element used (standard tag, consolidated, 10-K) by at least 5 distinct filers"
+  },
+  "failure_C8": {
+    "agreement_at_least": 0.95,
+    "hint_coverage_at_least": 0.90
+  },
+  "M3_grid": {
+    "min_filers": [3, 5, 10],
+    "min_agreement": [0.5, 0.7, 0.9],
+    "headline_cell": {"min_filers": 5, "min_agreement": 0.7},
+    "agreement_unit": "distinct filers for (D, R) / distinct filers for D across all successors"
+  },
+  "label_check_C3a": {
+    "name": "label-agreement rate (automated)",
+    "primary": "same statement code (stmt) and identical normalized plabel",
+    "normalization": "lowercase, remove all non-alphanumeric characters",
+    "secondary": "same stmt and token Jaccard >= 0.5"
+  },
+  "handcheck_C3b": {"n": 200, "seed": 20261205}
+}

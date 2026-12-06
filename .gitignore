@@ -16,3 +16,11 @@ data/derived/
 *.out
 *.bbl
 *.blg
+.pytest_cache/
+
+# kept local only (internal process notes, reviews and upload copies)
+reports/
+review-pack/
+release/
+submission/
+results/STATUS.md

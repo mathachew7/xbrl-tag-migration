@@ -7,8 +7,27 @@ This project measures, from the SEC Financial Statement Data Sets, which tag fil
 
 ## Status
 
-Research in progress.
-Code, derived tables and the paper will be added here as the work is finalized.
+The analysis is complete and the paper is in internal review before submission.
+
+## How to run
+
+Everything runs locally from the command line; nothing runs automatically.
+Each stage is a `make` target, so every step can be run and checked on its own.
+
+```
+make setup     # create .venv and install code/requirements.txt
+make data      # download SEC FSDS 2012q1-2026q3 and FASB linkbases (cached)
+make events    # filing pairs, FASB deprecation table, migration events
+make metrics   # hint coverage, filer agreement, nulls, robustness, precision
+make figures   # paper figures
+make test      # unit tests and result tests
+make paper     # build paper/main.pdf and check every printed number against results/
+make all       # full rebuild in one go (code/run_all.sh, then paper)
+```
+
+SEC downloads read a declared contact from `../.sec_contact` (one line, `SEC_USER_AGENT=Name email`), which is never committed.
+The raw data is about 6 GB; the full rebuild takes a few minutes on a laptop once downloads are cached.
+Definitions, thresholds and seeds are fixed in `code/config.json`, and each run records its SHA-256.
 
 ## Layout
 
@@ -18,7 +37,7 @@ Code, derived tables and the paper will be added here as the work is finalized.
 | `code/` | Data download, event extraction, metrics and tests |
 | `data/` | Raw public data is downloaded here and is not committed |
 | `results/` | Derived tables and metrics |
-| `reports/` | Analysis notes and reviews |
+| `reports/` | Analysis notes, test report and reviews |
 | `review-pack/` | Summary page of results |
 
 ## Data sources
