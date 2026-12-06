@@ -24,3 +24,11 @@ review-pack/
 release/
 submission/
 results/STATUS.md
+
+# paper files and results stay local until acceptance
+paper/
+results/
+latex/
+*.pdf
+*.tex
+*.bib
